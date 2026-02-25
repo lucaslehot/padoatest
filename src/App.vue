@@ -275,7 +275,7 @@ const apiBase = API_BASE || ''
 const apiEndpoint = apiBase ? `${apiBase}/api` : '/api'
 
 const form = ref({
-  minScore: 0.9,
+  minScore: 0.8,
   query: ''
 })
 
