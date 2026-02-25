@@ -1,0 +1,62 @@
+[
+  {
+    "pathology": "Diabetes mellitus",
+    "description": "Characterized by high blood sugar levels. Symptoms include increased thirst, frequent urination, fatigue, blurred vision, and slow wound healing."
+  },
+  {
+    "pathology": "Hypertension",
+    "description": "Often called the \"silent killer.\" Usually has no symptoms, but severe cases may cause headaches, dizziness, or nosebleeds."
+  },
+  {
+    "pathology": "Asthma",
+    "description": "Causes airway inflammation. Symptoms include wheezing, shortness of breath, chest tightness, and coughing."
+  },
+  {
+    "pathology": "Influenza",
+    "description": "A contagious viral infection with fever, chills, muscle aches, cough, sore throat, and fatigue."
+  },
+  {
+    "pathology": "Migraine",
+    "description": "Severe, throbbing headache often on one side of the head, sometimes with nausea, vomiting, and sensitivity to light or sound."
+  },
+  {
+    "pathology": "Appendicitis",
+    "description": "Sudden abdominal pain (usually starting near the navel and shifting to the lower right abdomen), nausea, vomiting, and fever."
+  },
+  {
+    "pathology": "Pneumonia",
+    "description": "Infection of the lungs causing cough (possibly with phlegm), fever, chills, chest pain, and difficulty breathing."
+  },
+  {
+    "pathology": "Tuberculosis",
+    "description": "A chronic bacterial infection affecting the lungs. Symptoms include persistent cough, weight loss, night sweats, and fever."
+  },
+  {
+    "pathology": "Depression",
+    "description": "Persistent sadness, loss of interest in activities, fatigue, sleep disturbances, and changes in appetite."
+  },
+  {
+    "pathology": "Anemia",
+    "description": "Causes fatigue, weakness, pale skin, shortness of breath, and dizziness."
+  },
+  {
+    "pathology": "Concussion",
+    "description": "A head injury leading to headache, confusion, dizziness, nausea, and sometimes temporary memory loss."
+  },
+  {
+    "pathology": "Fracture",
+    "description": "A broken bone causing pain, swelling, bruising, and difficulty moving the affected area."
+  },
+  {
+    "pathology": "Sprain",
+    "description": "Stretching or tearing of ligaments, resulting in pain, swelling, bruising, and limited joint movement."
+  },
+  {
+    "pathology": "Burn",
+    "description": "Damage to skin from heat, chemicals, electricity, or radiation. Symptoms include redness, pain, blisters, or charred skin in severe cases."
+  },
+  {
+    "pathology": "Gastroenteritis",
+    "description": "Inflammation of the stomach and intestines causing diarrhea, vomiting, abdominal cramps, and sometimes fever."
+  }
+]

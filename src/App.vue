@@ -1,14 +1,16 @@
 <template>
-  <div class="min-h-screen bg-slate-950 text-slate-50">
-    <div class="relative max-w-5xl mx-auto px-4 py-10">
-      <!-- Glow background -->
-      <div
-        class="pointer-events-none absolute inset-0 -z-10 opacity-60"
-        aria-hidden="true"
-      >
-        <div class="absolute -top-40 right-10 h-72 w-72 rounded-full bg-blue-500 blur-3xl" />
-        <div class="absolute -bottom-40 left-0 h-72 w-72 rounded-full bg-purple-600 blur-3xl" />
-      </div>
+  <div class="bg-slate-950 text-slate-50 relative">
+    <!-- Glow background - extends with content -->
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 opacity-60"
+      style="min-height: 100vh;"
+      aria-hidden="true"
+    >
+      <div class="absolute top-0 right-10 h-72 w-72 rounded-full bg-blue-500 blur-3xl" />
+      <div class="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-purple-600 blur-3xl" />
+    </div>
+    
+    <div class="relative max-w-5xl mx-auto px-4 py-10 min-h-screen">
 
       <!-- Header -->
       <header class="mb-10">
@@ -198,12 +200,74 @@
           </div>
         </div>
       </div>
+
+      <!-- Available Pathologies Section -->
+      <div class="mt-8 rounded-2xl border border-white/10 bg-slate-900/60 p-6 shadow-lg shadow-black/40 backdrop-blur">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-50">Available Pathologies</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              {{ pathologies.length }} pathologies available in Pinecone
+            </p>
+          </div>
+          <button
+            @click="showAllPathologies = !showAllPathologies"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 transition"
+          >
+            <span>{{ showAllPathologies ? 'Hide' : 'Show' }} all</span>
+            <svg 
+              class="w-4 h-4 transition-transform" 
+              :class="{ 'rotate-180': showAllPathologies }"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div v-if="showAllPathologies" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-auto pr-2">
+          <div
+            v-for="(pathology, index) in pathologies"
+            :key="index"
+            class="rounded-lg border border-slate-800 bg-slate-950/60 p-3 hover:border-slate-700 transition"
+          >
+            <h3 class="text-sm font-semibold text-slate-50 mb-1.5">
+              {{ pathology.pathology }}
+            </h3>
+            <p class="text-[11px] text-slate-400 line-clamp-3">
+              {{ pathology.description }}
+            </p>
+          </div>
+        </div>
+        <div v-else class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+          <div
+            v-for="(pathology, index) in pathologies.slice(0, 12)"
+            :key="index"
+            class="rounded-lg border border-slate-800 bg-slate-950/60 p-2 text-center"
+          >
+            <p class="text-xs font-medium text-slate-300">
+              {{ pathology.pathology }}
+            </p>
+          </div>
+          <div 
+            v-if="pathologies.length > 12"
+            class="rounded-lg border border-slate-800 bg-slate-950/60 p-2 text-center flex items-center justify-center"
+          >
+            <p class="text-xs font-medium text-slate-400">
+              +{{ pathologies.length - 12 }} more
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import pathologiesData from './pathologies.json'
 
 // Build API base URL from env for deployment, fallback to relative /api in dev
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
@@ -225,6 +289,8 @@ const newPathology = ref({
   description: ''
 })
 const upsertResult = ref(null)
+const pathologies = ref(pathologiesData)
+const showAllPathologies = ref(false)
 
 const pineconeQuery = async () => {
   submitting.value = true
