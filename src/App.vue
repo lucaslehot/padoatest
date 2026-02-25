@@ -23,7 +23,7 @@
         </h1>
         <p class="mt-3 max-w-2xl text-sm md:text-base text-slate-300">
           Run a query against your Pinecone index. Adjust the minimum score to filter results by relevance,
-          then inspect the raw matches returned by the API.
+          then inspect the raw matches returned by the API. If you don't find the pathology you're looking for, add it to the index.
         </p>
       </header>
 
